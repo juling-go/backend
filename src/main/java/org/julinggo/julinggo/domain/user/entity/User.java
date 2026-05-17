@@ -49,6 +49,10 @@ public class User extends BaseTimeEntity {
     @Column(name = "active", nullable = false)
     private Boolean active;
     
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false)
+    private RoleType role = RoleType.USER;
+    
     // 양방향 연관관계 (LearningInfo)
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private LearningInfo learningInfo;

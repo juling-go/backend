@@ -4,7 +4,7 @@ import lombok.Getter;
 
 @Getter
 public enum ProviderType {
-    KAKAO("kakao"), NAVER("naver");
+    KAKAO("kakao"), NAVER("naver"), GOOGLE("google");
     
     private final String provider;
     
