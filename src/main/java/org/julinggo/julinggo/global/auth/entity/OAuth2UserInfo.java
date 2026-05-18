@@ -4,6 +4,7 @@ import java.util.Map;
 import lombok.Builder;
 import lombok.Getter;
 import org.julinggo.julinggo.domain.user.entity.ProviderType;
+import org.julinggo.julinggo.domain.user.entity.User;
 
 @Getter
 public class OAuth2UserInfo {
@@ -130,8 +131,8 @@ public class OAuth2UserInfo {
 //    public OAuthMember toOauthMemberEntity(Member member) {
 //        return new OAuthMember(member.getNickname(), member.getPhoneNumber(), provider, providerId);
 //    }
-
-//    public OAuthMember toOauthMemberEntity(String name, String nickname, String phoneNumber) {
-//        return new OAuthMember(name, nickname, phoneNumber, email, provider, providerId);
-//    }
+    
+    public User toUserEntity(String nickname) {
+        return new User(nickname, email, provider, providerId);
+    }
 }
