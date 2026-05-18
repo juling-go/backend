@@ -18,6 +18,7 @@ import org.julinggo.julinggo.domain.user.entity.UserDetailsImpl;
 import org.julinggo.julinggo.global.exception.BusinessException;
 import org.julinggo.julinggo.global.exception.ErrorCode;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
 
@@ -50,26 +51,26 @@ public class JwtUtil {
         this.accessKey = Keys.hmacShaKeyFor(jwtAccessSecret.getBytes());
         this.refreshKey = Keys.hmacShaKeyFor(jwtRefreshSecret.getBytes());
     }
-
-//    public String generateAccessToken(Authentication authentication) {
-//        UserDetailsImpl userPrincipal = (UserDetailsImpl) authentication.getPrincipal();
-//        Date now = new Date();
-//        Date expiryDate = new Date(now.getTime() + accessTokenExpirationMs);
-//
-//        String authorities = authentication.getAuthorities().stream()
-//            .map(GrantedAuthority::getAuthority)
-//            .collect(Collectors.joining(","));
-//
-//        return Jwts.builder()
-//            .setSubject(Long.toString(userPrincipal.getId())) // memberId 저장
-//            .claim(AUTHORITIES_KEY, authorities) // 권한 정보 저장
-//            .claim(TOKEN_TYPE_CLAIM, ACCESS_TOKEN_TYPE)
-//            .claim("username", userPrincipal.getUsername()) // 사용자 식별자 (e.g., email)
-//            .setIssuedAt(now)
-//            .setExpiration(expiryDate)
-//            .signWith(accessKey, SignatureAlgorithm.HS256)
-//            .compact();
-//    }
+    
+    public String generateAccessToken(Authentication authentication) {
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        Date now = new Date();
+        Date expiryDate = new Date(now.getTime() + accessTokenExpirationMs);
+        
+        String authorities = authentication.getAuthorities().stream()
+            .map(GrantedAuthority::getAuthority)
+            .collect(Collectors.joining(","));
+        
+        return Jwts.builder()
+            .setSubject(Long.toString(userDetails.getUser().getId())) // memberId 저장
+            .claim(AUTHORITIES_KEY, authorities) // 권한 정보 저장
+            .claim(TOKEN_TYPE_CLAIM, ACCESS_TOKEN_TYPE)
+            .claim("username", userDetails.getUsername()) // 사용자 식별자 (e.g., email)
+            .setIssuedAt(now)
+            .setExpiration(expiryDate)
+            .signWith(accessKey, SignatureAlgorithm.HS256)
+            .compact();
+    }
     
     public String generateAccessToken(UserDetailsImpl userDetails) {
         Date now = new Date();
@@ -89,20 +90,20 @@ public class JwtUtil {
             .signWith(accessKey, SignatureAlgorithm.HS256)
             .compact();
     }
-
-//    public String generateRefreshToken(Authentication authentication) {
-//        Member userPrincipal = (Member) authentication.getPrincipal();
-//        Date now = new Date();
-//        Date expiryDate = new Date(now.getTime() + refreshTokenExpirationMs);
-//
-//        return Jwts.builder()
-//            .setSubject(Long.toString(userPrincipal.getId()))
-//            .claim(TOKEN_TYPE_CLAIM, REFRESH_TOKEN_TYPE)
-//            .setIssuedAt(now)
-//            .setExpiration(expiryDate)
-//            .signWith(refreshKey, SignatureAlgorithm.HS512)
-//            .compact();
-//    }
+    
+    public String generateRefreshToken(Authentication authentication) {
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+        Date now = new Date();
+        Date expiryDate = new Date(now.getTime() + refreshTokenExpirationMs);
+        
+        return Jwts.builder()
+            .setSubject(Long.toString(userDetails.getUser().getId()))
+            .claim(TOKEN_TYPE_CLAIM, REFRESH_TOKEN_TYPE)
+            .setIssuedAt(now)
+            .setExpiration(expiryDate)
+            .signWith(refreshKey, SignatureAlgorithm.HS512)
+            .compact();
+    }
     
     public String generateRefreshToken(UserDetailsImpl userDetails) {
         Date now = new Date();
