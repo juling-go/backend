@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 서비스
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  # Redis 서비스
+  redis:
+    image: redis:7-alpine
+    container_name: redis-cache
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    #    command: redis-server --appendonly yes --requirepass mypassword # 비밀번호 설정 시 추가
+    restart: always
+
+volumes:
+  postgres_data:
+  redis_data:
