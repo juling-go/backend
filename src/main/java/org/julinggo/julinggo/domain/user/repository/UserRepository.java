@@ -10,4 +10,6 @@ import org.springframework.stereotype.Repository;
 public interface UserRepository extends JpaRepository<User, Long> {
     
     Optional<User> findByProviderAndProviderId(ProviderType provider, String providerId);
+    
+    Optional<User> findByEmail(String username);
 }
