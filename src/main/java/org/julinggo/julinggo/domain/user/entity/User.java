@@ -31,7 +31,7 @@ public class User extends BaseTimeEntity {
     private ProviderType provider;
     
     @Column(name = "provider_id", nullable = false)
-    private Long providerId;
+    private String providerId;
     
     @Column(name = "nickname", nullable = false, length = 20)
     private String nickname;
@@ -49,7 +49,18 @@ public class User extends BaseTimeEntity {
     @Column(name = "active", nullable = false)
     private Boolean active;
     
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false)
+    private RoleType role = RoleType.USER;
+    
     // 양방향 연관관계 (LearningInfo)
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private LearningInfo learningInfo;
+    
+    public User(String nickname, String email, ProviderType provider, String providerId) {
+        this.nickname = nickname;
+        this.email = email;
+        this.provider = provider;
+        this.providerId = providerId;
+    }
 }
